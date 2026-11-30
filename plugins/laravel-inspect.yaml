@@ -1,5 +1,5 @@
 repo: https://github.com/ExeQue/lerd-laravel-inspect
-commit: f76dcd2bf9a6b5ccedf698df92561cdae9d08080
+commit: 461111a7ae5b24612e323910f476c83fcbbfd808
 author: ExeQue
 description: See inside a Laravel app on its own tab and for AI agents, from routes, models and policies to config, bindings, queues, storage and cache
 category: Debugging
