@@ -1,0 +1,7 @@
+repo: https://github.com/bikramtuladhar/lerd-plugin-worktree-cleanup
+commit: 0e77ec7a58081ed3bf51741fbd70ef49e08c1a69
+author: bikramtuladhar
+description: Remove finished worktrees, with their database and dev server, by hand or on a schedule, following rules you choose
+category: Maintenance
+tags: [worktrees, git, cleanup, database, github]
+images: [docs/page.png]

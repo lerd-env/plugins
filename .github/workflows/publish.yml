@@ -1,0 +1,67 @@
+name: Publish catalog
+
+# Builds index.json and the images it lists from plugins/, and deploys them with
+# the page in site/ to plugins.lerd.sh. It runs daily too, so star counts stay
+# current between merges.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "plugins/**"
+      - "site/**"
+      - "ci/**"
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # The full history dates each entry: when it was added and last changed.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Build the catalog
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          # The site first, so the generated home page replaces the template's copy.
+          cp -r site/. _site/
+          go run ./ci/index -out _site -site site/index.html
+          echo plugins.lerd.sh > _site/CNAME
+          # Pages lets browsers keep files for ten minutes, so the page names this
+          # deploy's stylesheet and script, never pairing new markup with old ones.
+          v=${GITHUB_SHA::7}
+          # Each plugin's page is the same markup one folder down, and each category,
+          # tag and author page two folders down, so they get the same names.
+          sed -i "s|href=\"style.css\"|href=\"style.css?v=$v\"|; s|src=\"app.js\"|src=\"app.js?v=$v\"|" _site/index.html $(ls _site/*/index.html _site/*/*/index.html 2>/dev/null)
+          grep -q "style.css?v=$v" _site/index.html && grep -q "app.js?v=$v" _site/index.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

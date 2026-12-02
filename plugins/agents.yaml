@@ -1,0 +1,7 @@
+repo: https://github.com/prabowosd/lerd-agents
+commit: 4a531e58373450ad0a3a3c7d9e6c860717d61d67
+author: prabowosd
+description: See and open the herdr and Orca coding agents working in each site and its worktrees
+category: AI
+tags: [agents, herdr, orca, worktrees, ai]
+images: [docs/tab.png]
