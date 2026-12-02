@@ -1,0 +1,7 @@
+repo: https://github.com/rey-workbench/lerd-apiman
+commit: fa2447451ff5ab2d3529534bc72c900a859b84f7
+author: rey-workbench
+description: REST, GraphQL, WebSocket & gRPC API client with nested collections, environments, history, Postman/Bruno/cURL import & GitHub sync
+category: Debugging
+tags: [api, rest, graphql, websocket, grpc, postman, curl, bruno]
+images: [docs/screenshot.png]
