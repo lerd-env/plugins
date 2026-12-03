@@ -1,7 +1,13 @@
 repo: https://github.com/rey-workbench/lerd-apiman
-commit: fa2447451ff5ab2d3529534bc72c900a859b84f7
+commit: 719b1df25663b7e77da4370d915ba0fe2eee38ad
 author: rey-workbench
-description: REST, GraphQL, WebSocket & gRPC API client with nested collections, environments, history, Postman/Bruno/cURL import & GitHub sync
+description: Local API IDE for Lerd supporting 8 protocols, 15 auth schemes, Vault secrets, saved examples, folder/ZIP import, load runner & 12 MCP tools
 category: Debugging
-tags: [api, rest, graphql, websocket, grpc, postman, curl, bruno]
-images: [docs/screenshot.png]
+tags: [api, rest, graphql, websocket, grpc, postman, curl, bruno, openapi, mcp]
+images:
+  - docs/images/01-hero.png
+  - docs/images/02-auth-uploads.png
+  - docs/images/03-spotlight-mtls.png
+  - docs/images/04-import-runner.png
+  - docs/images/05-workspace-dark.png
+  - docs/images/06-workspace-light.png
