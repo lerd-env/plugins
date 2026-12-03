@@ -1,5 +1,5 @@
 repo: https://github.com/rey-workbench/lerd-apiman
-commit: 6edea6ba91e2dd2887a1b83d6d33b16191343896
+commit: fa341cf00b19cc4c7e43ef24abd58563e47ff888
 author: rey-workbench
 description: Local API IDE for Lerd supporting 8 protocols, 15 auth schemes, Vault secrets, saved examples, folder/ZIP import, load runner & 12 MCP tools
 category: Debugging
