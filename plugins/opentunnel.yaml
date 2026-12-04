@@ -1,0 +1,7 @@
+repo: https://github.com/lerd-env/plugin-opentunnel
+commit: 0a42ed4359d59747faf9facced9e2df3a19dbb14
+author: lerd-env
+description: Share sites over OpenTunnel, end-to-end encrypted public URLs the relay cannot read
+category: Sharing
+tags: [sharing, tunnel, opentunnel, public-url, webhooks]
+images: [docs/menu.png, docs/settings.png]
