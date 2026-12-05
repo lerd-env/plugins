@@ -77,7 +77,7 @@ whether Lerd already offers what the plugin works around, shallow-clone
     read a local file, an environment variable, a credential or the token, or
     write outside its folders, whether through a template variable, a file
     path, an option or a setting. A fix on one entry point often misses the
-    others, so check each one.
+    others, so check each one (terms 9, 10, 11).
 - Hold it to the guide's rules too: `loopback_only` on any endpoint that runs
   an action or changes anything, values from the API or a site set with
   `textContent` or escaped before `innerHTML`, pages built from Lerd's classes
