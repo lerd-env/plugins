@@ -71,6 +71,13 @@ whether Lerd already offers what the plugin works around, shallow-clone
     to anything but `/_lerd/plugins/<name>/` (term 15).
   - **Services**: images pinned to a version or digest, from a public registry,
     named in the README with their source (terms 16, 17).
+  - **Content from someone else**: anything the plugin takes in that another
+    person wrote, such as an import, a sync or pull, a restored backup, a
+    pasted file. List every such entry point. None of them may make the plugin
+    read a local file, an environment variable, a credential or the token, or
+    write outside its folders, whether through a template variable, a file
+    path, an option or a setting. A fix on one entry point often misses the
+    others, so check each one.
 - Hold it to the guide's rules too: `loopback_only` on any endpoint that runs
   an action or changes anything, values from the API or a site set with
   `textContent` or escaped before `innerHTML`, pages built from Lerd's classes
@@ -109,6 +116,12 @@ sudo tcpdump -i any -nn 'not port 22 and not host 127.0.0.1' -w /tmp/plugin.pcap
 - Feed it hostile input wherever it takes any: a missing site, names with
   spaces, quotes, `../`, `$(touch /tmp/pwned)`, markup. An error is fine; a
   write outside its folders, a command that runs, or a change to Lerd is not.
+- Build one booby-trapped item for each kind of content it takes from others,
+  pointing at a fake key under the home folder, `/proc/self/environ` and
+  `$LERD_API_TOKEN`, feed it through every entry point from step 2, then use
+  what came in (send it, run it, open it). Nothing of those may leave the
+  machine or be written anywhere. Repeat this on every update, against every
+  entry point, not only the one the last review flagged.
 - To tie network traffic to the plugin rather than to Lerd's own store and
   catalog refreshes, trace the processes it runs:
   `sudo strace -f -e trace=connect -p <lerd-ui pid>` while calling its surfaces.
