@@ -1,9 +1,9 @@
 repo: https://github.com/lerd-env/plugin-sail
-commit: 58f535dce8e5663ad7058ee98fce551f507ae54c
+commit: 4ad69dffee6b2293c9eac40317c97641302f48c3
 author: lerd-env
 description: Bring a Laravel Sail project's database and MinIO or RustFS files into Lerd
 category: Migration
 tags: [sail, laravel, migration, docker]
-images: [docs/import.png]
+images: [docs/hero.png, docs/import.png]
 suggest_for:
   packages: [laravel/sail]
