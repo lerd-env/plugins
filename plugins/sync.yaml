@@ -5,3 +5,5 @@ description: Pull and push a site's database and files between Lerd and its serv
 category: Deployment
 tags: [sync, ssh, rsync, deployment, backups, wordpress]
 images: [docs/tab.png]
+suggest_for:
+  site: [database]

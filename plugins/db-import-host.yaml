@@ -5,3 +5,5 @@ description: Bring your databases over from a MySQL, MariaDB or PostgreSQL serve
 category: Migration
 tags: [mysql, mariadb, postgres, migration, herd]
 images: [docs/import.png]
+suggest_for:
+  services: [mysql, mariadb, postgres]
