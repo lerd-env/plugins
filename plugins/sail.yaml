@@ -5,3 +5,5 @@ description: Bring a Laravel Sail project's database and MinIO or RustFS files i
 category: Migration
 tags: [sail, laravel, migration, docker]
 images: [docs/import.png]
+suggest_for:
+  packages: [laravel/sail]
