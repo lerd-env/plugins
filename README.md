@@ -72,6 +72,18 @@ tags: [queues, dashboard]
 images: [docs/board.png]   # paths in your repository at that commit, the first one is the preview
 ```
 
+A plugin that does something specific for some sites can name them, and Lerd points it out on those sites, through a count on the site's plugin button that leads to Browse:
+
+```yaml
+suggest_for:
+  frameworks: [axum, laravel-rust]   # the site's framework
+  services: [postgres]               # a service the site uses, by name or family
+  packages: [laravel/sail]           # a composer package the project requires
+  site: [database]                   # database or worktrees
+```
+
+Any one match is enough. Leave it out for a plugin that fits any site: a suggestion on every site is an advert, and review keeps `suggest_for` to sites the plugin really does something for.
+
 A plugin pulled for a security problem keeps its entry, marked revoked, so Lerd can tell everyone who has it:
 
 ```yaml

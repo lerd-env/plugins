@@ -5,3 +5,5 @@ description: Browse, query and edit a site's database on its own tab, MySQL, Mar
 category: Databases
 tags: [mysql, mariadb, postgres, sqlite, sql, database]
 images: [docs/data.png, docs/query.png, docs/structure.png]
+suggest_for:
+  site: [database]
