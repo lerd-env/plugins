@@ -64,7 +64,7 @@ func fixture(t *testing.T) (registryDir string, commit string) {
 	registryDir = t.TempDir()
 	git(t, registryDir, "init", "-q")
 	write(t, registryDir, map[string]string{
-		"plugins/qb.yaml": "repo: file://" + plugin + "\ncommit: " + commit + "\nauthor: acme\ndescription: Queues\ncategory: Debugging\ntags: [queues]\nimages: [docs/shot.png]\n",
+		"plugins/qb.yaml": "repo: file://" + plugin + "\ncommit: " + commit + "\nauthor: acme\ndescription: Queues\ncategory: Debugging\ntags: [queues]\nimages: [docs/shot.png]\nsuggest_for:\n  frameworks: [laravel]\n",
 	})
 	commitAll(t, registryDir)
 	return registryDir, commit
@@ -103,6 +103,9 @@ func TestBuild(t *testing.T) {
 	}
 	l := c.Plugins[0]
 	today := time.Now().Format("2006-01-02")
+	if l.SuggestFor == nil || len(l.SuggestFor.Frameworks) != 1 || l.SuggestFor.Frameworks[0] != "laravel" {
+		t.Errorf("suggest_for must reach the index, got %+v", l.SuggestFor)
+	}
 	if l.Name != "qb" || l.Commit != commit || l.Author != "acme" || l.Category != "Debugging" || l.Stars != 7 || l.Lerd != ">=1.37" || l.Version != "1.2.0" {
 		t.Errorf("listing %+v", l)
 	}

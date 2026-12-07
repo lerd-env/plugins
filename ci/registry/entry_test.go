@@ -111,3 +111,27 @@ func TestEntryListed(t *testing.T) {
 		t.Error("a fixed commit outside the revocation is listed again")
 	}
 }
+
+// suggest_for is set at review; a site fact lerd does not know would match
+// nothing anywhere, so the check names it instead of letting it through.
+func TestEntrySuggestFor(t *testing.T) {
+	dir := write(t, t.TempDir(), map[string]string{
+		"rust.yaml": "repo: https://github.com/acme/rust\ncommit: " + goodCommit + "\nauthor: acme\ndescription: d\n" +
+			"suggest_for:\n  frameworks: [axum]\n  services: [postgres]\n  packages: [laravel/sail]\n  site: [database, worktrees]\n",
+	})
+	_, e, err := ReadEntry(filepath.Join(dir, "rust.yaml"))
+	if err != nil || e.SuggestFor == nil || e.SuggestFor.Frameworks[0] != "axum" || len(e.SuggestFor.Site) != 2 {
+		t.Fatalf("got %+v %v", e.SuggestFor, err)
+	}
+	if p := e.Problems("rust"); len(p) != 0 {
+		t.Errorf("a valid suggest_for has no problems, got %v", p)
+	}
+	e.SuggestFor.Site = []string{"database", "laravel"}
+	if p := e.Problems("rust"); !has(p, `"laravel"`) {
+		t.Errorf("an unknown site fact must be named, got %v", p)
+	}
+	e.SuggestFor = &SuggestFor{}
+	if p := e.Problems("rust"); !has(p, "suggest_for") {
+		t.Errorf("an empty suggest_for must be refused, got %v", p)
+	}
+}

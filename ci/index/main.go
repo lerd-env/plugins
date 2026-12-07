@@ -38,6 +38,8 @@ type listing struct {
 	Lerd      string   `json:"lerd,omitempty"`
 	Requires  []string `json:"requires,omitempty"`
 	Platforms []string `json:"platforms,omitempty"`
+	// SuggestFor is the entry's own, which Lerd matches against each site.
+	SuggestFor *registry.SuggestFor `json:"suggest_for,omitempty"`
 	// Readme is the plugin's README at the approved commit, rendered for its
 	// page; never in the index, which every Lerd downloads.
 	// License names the license the approved commit ships, "" when its file is
@@ -171,7 +173,7 @@ func buildListing(path, repoDir, out string) (listing, error) {
 	l := listing{
 		Readme: readme, License: license, LicenseFile: licenseAt,
 		Name: name, Description: e.Description, Repo: e.Repo, Commit: e.Commit,
-		Author: e.Author, Category: e.Category, Tags: e.Tags, Images: images,
+		Author: e.Author, Category: e.Category, Tags: e.Tags, Images: images, SuggestFor: e.SuggestFor,
 		Version: m.Version, Lerd: m.Lerd, Requires: m.requirements(dir), Platforms: m.Platforms,
 	}
 	rel, _ := filepath.Rel(repoDir, path)

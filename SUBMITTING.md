@@ -18,6 +18,18 @@ tags: [queues, dashboard]
 images: [docs/board.png]   # paths in your repository at that commit, the first one is the preview
 ```
 
+A plugin that does something specific for some sites can name them, and Lerd points it out on those sites, through a count on the site's plugin button that leads to Browse:
+
+```yaml
+suggest_for:
+  frameworks: [axum, laravel-rust]   # the site's framework
+  services: [postgres]               # a service the site uses, by name or family
+  packages: [laravel/sail]           # a composer package the project requires
+  site: [database]                   # database or worktrees
+```
+
+Any one match is enough. Leave it out for a plugin that fits any site: a suggestion on every site is an advert, and review keeps `suggest_for` to sites the plugin really does something for.
+
 Images stay in your repository, and the catalog copies them from the approved commit: the first is the preview on plugins.lerd.sh and in Lerd's Browse tab. Show them in your pull request's description too, linked at that commit (`https://raw.githubusercontent.com/<owner>/<repo>/<commit>/<path>`), so the reviewer sees what will be listed. [lerd-env/plugins#1](https://github.com/lerd-env/plugins/pull/1) is an example submission.
 
 A check runs on every pull request. It fetches your commit, installs it with the newest Lerd that has plugins, a beta or a build of the coming release when that is newer than the last stable one, beside every plugin already listed, and blocks on what it can verify: a public repository, a license, a README, the `lerd` bound, known `platforms`, no compiled binaries, pinned images your README names, a screenshot when the plugin adds a page, site tab, Overview card or page script, images within their limits, and names nobody else has. It also points the reviewer at lines worth reading, such as minified files, downloads piped to a shell and requests for privilege. A pull request changes only its own entry.

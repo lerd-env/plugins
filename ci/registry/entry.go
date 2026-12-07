@@ -25,10 +25,24 @@ type Entry struct {
 	// Images are paths inside the plugin repository at the approved commit,
 	// the first one being the preview.
 	Images []string `yaml:"images,omitempty"`
+	// SuggestFor names the sites Lerd points this plugin out on, set at review.
+	SuggestFor *SuggestFor `yaml:"suggest_for,omitempty"`
 	// Revoked pulls the plugin for a security problem: Lerd stops it on every
 	// machine that has a commit it covers and tells the user why.
 	Revoked *Revocation `yaml:"revoked,omitempty"`
 }
+
+// SuggestFor is matched by name against a site's framework, its services, the
+// composer packages it requires and the facts in siteFacts. Any one is enough.
+type SuggestFor struct {
+	Frameworks []string `yaml:"frameworks,omitempty" json:"frameworks,omitempty"`
+	Services   []string `yaml:"services,omitempty" json:"services,omitempty"`
+	Packages   []string `yaml:"packages,omitempty" json:"packages,omitempty"`
+	Site       []string `yaml:"site,omitempty" json:"site,omitempty"`
+}
+
+// siteFacts are the facts about a site Lerd knows how to match.
+var siteFacts = []string{"database", "worktrees"}
 
 // Revocation is why a plugin was pulled and which approved commits it covers.
 // With no commits it covers every install; listing them lets a fixed commit be
@@ -90,6 +104,16 @@ func (e Entry) Problems(name string) []string {
 	}
 	if strings.TrimSpace(e.Description) == "" {
 		out = append(out, "description is required")
+	}
+	if sf := e.SuggestFor; sf != nil {
+		if len(sf.Frameworks)+len(sf.Services)+len(sf.Packages)+len(sf.Site) == 0 {
+			out = append(out, "suggest_for names nothing; leave it out for a plugin that fits any site")
+		}
+		for _, f := range sf.Site {
+			if !slices.Contains(siteFacts, f) {
+				out = append(out, fmt.Sprintf("suggest_for site %q is not one of %s", f, strings.Join(siteFacts, ", ")))
+			}
+		}
 	}
 	if r := e.Revoked; r != nil {
 		if strings.TrimSpace(r.Reason) == "" {
