@@ -1,5 +1,5 @@
 repo: https://github.com/lerd-env/plugin-terminal
-commit: c6649bb6edfee93dd394c596f5cbc53b53601e14
+commit: 630efa207e6921a018e5ff44e1c3bb5a6e383505
 author: lerd-env
 description: A terminal on every site's tab, in its PHP container or on the host
 category: Debugging
