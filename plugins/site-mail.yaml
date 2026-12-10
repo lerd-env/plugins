@@ -1,0 +1,9 @@
+repo: https://github.com/lerd-env/plugin-site-mail
+commit: fc61809fa56603a36f1138c7726bb6bf38ac1020
+author: lerd-env
+description: See only the mail a site sent, on its own tab, and get a notification that opens it
+category: Debugging
+tags: [mail, email, mailpit, notifications, worktrees]
+images: [docs/hero.png, docs/mail.png, docs/check.png]
+suggest_for:
+  services: [mailpit]
