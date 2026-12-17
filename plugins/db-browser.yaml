@@ -1,5 +1,5 @@
 repo: https://github.com/lerd-env/plugin-db-browser
-commit: 1061346f48617327adf4402aa88d67e1cef660df
+commit: 82662476d3f90be0376329c285e3dd5ca8df23ee
 author: lerd-env
 description: Browse, query and edit a site's database on its own tab, MySQL, MariaDB, PostgreSQL or SQLite
 category: Databases
