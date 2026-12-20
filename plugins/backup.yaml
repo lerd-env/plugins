@@ -1,0 +1,7 @@
+repo: https://github.com/contratacionmalaga/lerd-plugin-backup
+commit: 78c38dd0cc7a5084d09f649d851f01101182214b
+author: contratacionmalaga
+description: Create encrypted backups of Lerd projects and databases and restore selected sites from the dashboard or CLI
+category: Maintenance
+tags: [backups, restore, databases, encryption, restic]
+images: [docs/panel.png]
