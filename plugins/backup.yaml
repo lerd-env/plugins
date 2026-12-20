@@ -1,7 +1,7 @@
 repo: https://github.com/contratacionmalaga/lerd-plugin-backup
-commit: 6d5a35fe3c4944d724a2fee04228cddf75f84b54
+commit: 0bc2938a2b2f8254ec9b28244d70d46294b42d29
 author: contratacionmalaga
-description: Encrypt Lerd projects and database dumps and recover selected sites into a new folder from the dashboard or CLI
+description: Create encrypted project backups, export portable snapshots and restore selected sites and SQL databases
 category: Maintenance
 tags: [backups, restore, databases, encryption, restic]
-images: [docs/panel.png]
+images: [docs/panel.png, docs/portable.png]
