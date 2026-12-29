@@ -167,9 +167,8 @@ func splitImage(image string) (repo, tag string) {
 
 var imageExts = map[string]bool{".png": true, ".jpg": true, ".jpeg": true, ".webp": true}
 
-// Every Browse card in Lerd loads its plugin's first image, and GitHub Pages
-// caps the catalog site at 1 GB, so images are kept to what a page of cards
-// can carry: a full dashboard screenshot fits well inside these.
+// Every Browse card in Lerd loads its plugin's first image, so images are
+// kept to what a page of cards can carry: a full dashboard screenshot fits well inside these.
 const (
 	maxImages     = 6
 	maxImageBytes = 1 << 20

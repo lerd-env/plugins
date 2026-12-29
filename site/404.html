@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found | Lerd Plugins</title>
+  <meta name="robots" content="noindex">
+  <!-- Served at any depth, so every path here is absolute. -->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/style.css">
+  <!-- Before the first paint, so the page never flashes the other theme: the
+       choice made with the switch, else the system's. -->
+  <script>
+    (() => {
+      let saved = null;
+      try { saved = localStorage.getItem('lerd-theme'); } catch {}
+      const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.classList.toggle('dark', dark);
+    })();
+  </script>
+</head>
+<body>
+  <header class="hdr"><div class="wrap">
+    <a class="brand" href="/"><img class="on-light" src="/logo.svg" alt="" width="26" height="26"><img class="on-dark" src="/logo-dark.svg" alt="" width="26" height="26">Lerd <span>Plugins</span></a>
+  </div></header>
+  <main>
+    <section class="hero"><div class="wrap">
+      <p class="label"><b>404</b> / Not found</p>
+      <h1>Nothing here</h1>
+      <p class="lead">There is no plugin or page at this address.</p>
+      <p style="margin-top: 28px"><a class="btn ink" href="/">See all plugins</a></p>
+    </div></section>
+  </main>
+</body>
+</html>
