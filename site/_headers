@@ -1,0 +1,3 @@
+# lerd.sh reads index.json from the browser to show the plugin count.
+/*
+  Access-Control-Allow-Origin: *

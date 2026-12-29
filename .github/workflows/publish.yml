@@ -16,15 +16,13 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: publish
   cancel-in-progress: false
 
 jobs:
-  build:
+  publish:
     runs-on: ubuntu-latest
     steps:
       # The full history dates each entry: when it was added and last changed.
@@ -43,8 +41,7 @@ jobs:
           # The site first, so the generated home page replaces the template's copy.
           cp -r site/. _site/
           go run ./ci/index -out _site -site site/index.html
-          echo plugins.lerd.sh > _site/CNAME
-          # Pages lets browsers keep files for ten minutes, so the page names this
+          # A browser may still hold the last deploy's files, so the page names this
           # deploy's stylesheet and script, never pairing new markup with old ones.
           v=${GITHUB_SHA::7}
           # Each plugin's page is the same markup one folder down, and each category,
@@ -52,16 +49,8 @@ jobs:
           sed -i "s|href=\"style.css\"|href=\"style.css?v=$v\"|; s|src=\"app.js\"|src=\"app.js?v=$v\"|" _site/index.html $(ls _site/*/index.html _site/*/*/index.html 2>/dev/null)
           grep -q "style.css?v=$v" _site/index.html && grep -q "app.js?v=$v" _site/index.html
 
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Deploy to Cloudflare
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx --yes wrangler@4.158.0 deploy
