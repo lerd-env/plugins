@@ -1,5 +1,5 @@
 repo: https://github.com/contratacionmalaga/lerd-plugin-backup
-commit: 0bc2938a2b2f8254ec9b28244d70d46294b42d29
+commit: 950acab5bad68e3d5aea8b2a182e48027b2a5a9c
 author: contratacionmalaga
 description: Create encrypted project backups, export portable snapshots and restore selected sites and SQL databases
 category: Maintenance
