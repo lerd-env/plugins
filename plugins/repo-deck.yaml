@@ -1,7 +1,7 @@
 repo: https://github.com/faizanahmadu67/repo-deck
-commit: c9ef3134bf19df1efc87e6ebb325743d846671c0
+commit: f6e0f77493d63fd9702d36a3ea12994cefb5e1cb
 author: faizanahmadu67
 description: A Git desktop for every Lerd project, with changes, history, branches, stash, sync and GitHub
 category: Maintenance
 tags: [git, github, branches, commits, worktrees]
-images: [docs/hero.png, docs/overview.png, docs/changes.png, docs/history.png, docs/branches.png, docs/clone.png]
+images: [docs/hero.png, docs/overview.png, docs/panel.png, docs/changes.png, docs/history.png, docs/clone.png]
