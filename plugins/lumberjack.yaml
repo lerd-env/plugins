@@ -1,0 +1,8 @@
+repo: https://github.com/ExeQue/lerd-lumberjack
+commit: 42df3b32f42979cfe2f9739338ab16f846170508
+author: ExeQue
+description: Lumberjack as a lerd service, set up and signed in, with a project and token per site and its alerts as lerd notifications
+category: Debugging
+tags: [lumberjack, errors, logs, performance, monitoring, mcp]
+suggest_for:
+  packages: [exeque/laravel-lumberjack]
